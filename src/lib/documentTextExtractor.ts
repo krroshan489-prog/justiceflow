@@ -1,6 +1,7 @@
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import JSZip from 'jszip';
 import { ExtractedDocumentEvidence, PageContent } from './documentTypes';
+import { getApiUrl } from './apiClient';
 
 // Configure worker for browser execution when running in client-side Vite
 if (typeof window !== 'undefined' && (pdfjsLib as any)?.GlobalWorkerOptions) {
@@ -104,13 +105,14 @@ export async function ingestDocumentFile(file: File): Promise<ExtractedDocumentE
   if (isPdfOrZip && typeof window !== 'undefined' && typeof window.fetch === 'function') {
     try {
       const arrayBuffer = await file.arrayBuffer();
-      const resp = await fetch('/api/parse-pdf', {
+      const resp = await fetch(getApiUrl('/api/parse-pdf'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/octet-stream' },
         body: arrayBuffer
       });
 
-      if (resp.ok) {
+      const contentType = resp.headers.get('content-type') || '';
+      if (resp.ok && contentType.includes('application/json')) {
         const json = await resp.json();
         if (json.success && (json.fullText?.trim().length > 0 || json.pages?.length > 0)) {
           const fullText = (json.fullText || '').trim();

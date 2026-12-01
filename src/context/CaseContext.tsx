@@ -1,6 +1,13 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { CaseData, calculatePriorityScore, PriorityEvaluation } from '../lib/priorityEngine';
 import { INITIAL_CASES } from '../lib/mockCases';
+import {
+  fetchCasesFromBackend,
+  syncCasesToBackend,
+  upsertCaseInBackend,
+  updateCaseInBackend,
+  deleteCaseInBackend,
+} from '../lib/apiClient';
 
 interface Toast {
   id: string;
@@ -147,6 +154,27 @@ export const CaseProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [cases]);
 
+  // Hydrate / seed backend persistence on initial mount (gracefully no-ops on static hosts)
+  const backendHydratedRef = useRef(false);
+  useEffect(() => {
+    if (backendHydratedRef.current) return;
+    backendHydratedRef.current = true;
+
+    let cancelled = false;
+    fetchCasesFromBackend().then((res) => {
+      if (cancelled || !res) return;
+      if (res.initialized && Array.isArray(res.cases)) {
+        setCases(res.cases);
+      } else {
+        void syncCasesToBackend(cases, true);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   useEffect(() => {
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
@@ -213,6 +241,7 @@ export const CaseProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return updated;
     });
     const evalResult = calculatePriorityScore(finalCase);
+    void upsertCaseInBackend(finalCase);
 
     addToast({
       type: evalResult.tier === 'Urgent' ? 'error' : evalResult.tier === 'High' ? 'warning' : 'success',
@@ -224,28 +253,31 @@ export const CaseProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const updateCase = (id: string, updates: Partial<CaseData>) => {
+    const newAuditEntry = {
+      id: `aud-${Date.now()}`,
+      timestamp: new Date().toISOString().replace('T', ' ').substring(0, 16),
+      action: updates.status ? `Status changed to ${updates.status}` : "Case Record Modified",
+      user: user.name,
+      notes: "Manual review by Judicial Officer"
+    };
+
+    const existing = cases.find((c) => c.id === id);
+    const mergedAudit = [newAuditEntry, ...(existing?.auditHistory || [])];
+
     setCases((prev) =>
       prev.map((c) => {
         if (c.id === id) {
-          const updated = {
+          return {
             ...c,
             ...updates,
-            auditHistory: [
-              {
-                id: `aud-${Date.now()}`,
-                timestamp: new Date().toISOString().replace('T', ' ').substring(0, 16),
-                action: updates.status ? `Status changed to ${updates.status}` : "Case Record Modified",
-                user: user.name,
-                notes: "Manual review by Judicial Officer"
-              },
-              ...(c.auditHistory || [])
-            ]
+            auditHistory: [newAuditEntry, ...(c.auditHistory || [])]
           };
-          return updated;
         }
         return c;
       })
     );
+
+    void updateCaseInBackend(id, { ...updates, auditHistory: mergedAudit });
 
     addToast({
       type: 'info',
@@ -257,6 +289,7 @@ export const CaseProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const deleteCase = (id: string) => {
     const target = cases.find((c) => c.id === id);
     setCases((prev) => prev.filter((c) => c.id !== id));
+    void deleteCaseInBackend(id);
     addToast({
       type: 'info',
       title: "Case Deleted",
@@ -271,6 +304,7 @@ export const CaseProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (e) {
       console.error(e);
     }
+    void syncCasesToBackend(INITIAL_CASES, true);
     addToast({
       type: 'info',
       title: "Sample Data Restored",
@@ -285,6 +319,7 @@ export const CaseProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (e) {
       console.error(e);
     }
+    void syncCasesToBackend([], true);
     addToast({
       type: 'info',
       title: 'Registry Cleared',

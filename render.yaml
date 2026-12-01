@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: justiceflow
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MAX_UPLOAD_MB
+        value: "50"
+      - key: DATA_DIR
+        value: /tmp/justiceflow-data

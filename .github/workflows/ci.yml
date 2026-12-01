@@ -1,0 +1,40 @@
+name: CI & Backend Verification
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript & Vite production build
+        run: npm run build
+
+      - name: Verify legal engines test suite
+        run: npm run verify
+
+      - name: Smoke test production backend server
+        run: |
+          PORT=3199 DATA_DIR=/tmp/jf-ci-data node server/index.mjs &
+          SERVER_PID=$!
+          sleep 2
+          curl -fsS http://127.0.0.1:3199/api/health
+          curl -fsS http://127.0.0.1:3199/api/cases
+          curl -fsS http://127.0.0.1:3199/queue | grep -q "<div id=\"root\">"
+          kill $SERVER_PID

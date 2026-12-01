@@ -21,7 +21,7 @@ import JusticeTriageStageDemo from '@/components/ui/demo';
 export const App: React.FC = () => {
   return (
     <CaseProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           {/* Public Landing & Authentication */}
           <Route path="/" element={<LandingView />} />
