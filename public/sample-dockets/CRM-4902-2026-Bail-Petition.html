@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM-4902/2026 — Bail Application — High Court of Judicature at Bombay</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Times+New+Roman&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 13pt;
+      color: #111;
+      background: #f5f0e8;
+      padding: 0;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: #fff;
+      padding: 22mm 25mm 22mm 30mm;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+      border: 1px solid #ccc;
+      position: relative;
+    }
+
+    /* Court stamp watermark */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 68pt;
+      font-weight: bold;
+      color: rgba(180, 60, 60, 0.07);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 6px;
+    }
+
+    /* ─── HEADER ─────────────────────────────────── */
+    .court-emblem {
+      text-align: center;
+      border-bottom: 3px double #333;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .emblem-line {
+      font-size: 9pt;
+      letter-spacing: 2px;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    .court-name {
+      font-size: 15pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 6px 0 2px;
+    }
+
+    .court-subname {
+      font-size: 11pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #333;
+    }
+
+    .doc-title {
+      text-align: center;
+      margin: 14px 0 6px;
+      font-size: 12.5pt;
+      font-weight: bold;
+      text-decoration: underline;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ─── CASE NUMBER BLOCK ─────────────────────── */
+    .case-ref-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin: 10px 0 14px;
+      font-size: 11pt;
+    }
+
+    .case-ref-block .docket-no {
+      font-weight: bold;
+      font-size: 12pt;
+    }
+
+    .case-ref-block .filing-date {
+      text-align: right;
+      font-size: 10.5pt;
+      color: #333;
+    }
+
+    /* ─── PARTIES CAPTION ───────────────────────── */
+    .parties-block {
+      border: 1.5px solid #333;
+      padding: 12px 16px;
+      margin: 14px 0;
+      background: #fafafa;
+    }
+
+    .party-row {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      align-items: start;
+      gap: 4px;
+      margin: 6px 0;
+    }
+
+    .party-label {
+      font-size: 9.5pt;
+      font-style: italic;
+      color: #555;
+      display: block;
+    }
+
+    .party-name {
+      font-size: 12pt;
+      font-weight: bold;
+    }
+
+    .party-detail {
+      font-size: 10pt;
+      color: #333;
+      margin-top: 2px;
+    }
+
+    .versus {
+      text-align: center;
+      font-size: 14pt;
+      font-weight: bold;
+      font-style: italic;
+      padding-top: 14px;
+      color: #555;
+    }
+
+    /* ─── SECTION HEADERS ───────────────────────── */
+    .section {
+      margin: 16px 0 8px;
+    }
+
+    .section-heading {
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-decoration: underline;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .section p {
+      text-align: justify;
+      line-height: 1.75;
+      margin-bottom: 6px;
+      font-size: 12.5pt;
+    }
+
+    .section ol, .section ul {
+      padding-left: 24px;
+      line-height: 1.8;
+      font-size: 12.5pt;
+    }
+
+    .section li {
+      margin-bottom: 5px;
+      text-align: justify;
+    }
+
+    /* ─── STATUTE TAGS ──────────────────────────── */
+    .statute-box {
+      display: inline-block;
+      border: 1px solid #555;
+      padding: 1px 8px;
+      margin: 2px 3px;
+      font-size: 10.5pt;
+      font-weight: bold;
+      background: #f8f8f4;
+    }
+
+    .statute-row {
+      margin: 8px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    /* ─── CUSTODY TABLE ─────────────────────────── */
+    .custody-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 11.5pt;
+    }
+
+    .custody-table th {
+      border: 1px solid #555;
+      padding: 7px 10px;
+      background: #eee;
+      text-align: left;
+      font-size: 10.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .custody-table td {
+      border: 1px solid #555;
+      padding: 7px 10px;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .custody-table td strong {
+      display: block;
+    }
+
+    /* ─── PRAYER / RELIEF ───────────────────────── */
+    .prayer-block {
+      border-left: 4px solid #8b0000;
+      padding: 10px 16px;
+      margin: 14px 0;
+      background: #fff8f8;
+    }
+
+    /* ─── SIGNATURE BLOCK ───────────────────────── */
+    .signature-block {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .sig-box {
+      border-top: 1px solid #333;
+      padding-top: 6px;
+      font-size: 10.5pt;
+    }
+
+    .sig-box .sig-name {
+      font-weight: bold;
+      font-size: 11pt;
+    }
+
+    /* ─── REGISTRY FOOTER ───────────────────────── */
+    .registry-footer {
+      margin-top: 28px;
+      border-top: 2px solid #333;
+      padding-top: 10px;
+      font-size: 9.5pt;
+      color: #555;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .registry-footer .stamp-box {
+      border: 1px dashed #999;
+      padding: 10px;
+      min-height: 60px;
+      font-style: italic;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9pt;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #bbb;
+      margin: 12px 0;
+    }
+
+    /* ─── PRINT INSTRUCTION BANNER ─────────────── */
+    .print-instructions {
+      max-width: 210mm;
+      margin: 0 auto 12px auto;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+    }
+
+    .print-instructions .pi-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .print-instructions .pi-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: #f0b429;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .print-instructions .pi-steps {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .print-instructions .pi-step {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .print-instructions .pi-step span {
+      color: #f0b429;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .print-instructions .pi-note {
+      font-size: 10px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-instructions { display: none !important; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        padding: 18mm 22mm 20mm 28mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── PRINT-TO-PDF INSTRUCTION BANNER (hidden on print) ─── -->
+<div class="print-instructions">
+  <div class="pi-icon">📋</div>
+  <div>
+    <div class="pi-title">JusticeFlow — Sample Judicial Petition (OCR Test Document)</div>
+    <div>To generate a PDF for upload testing: open this page in Chrome/Edge, then press <strong>Ctrl+P</strong> → set destination to <strong>"Save as PDF"</strong> → click <strong>Save</strong>. Upload the resulting PDF to JusticeFlow's <strong>/upload</strong> route.</div>
+    <div class="pi-steps">
+      <div class="pi-step"><span>①</span> Press Ctrl+P (or ⌘+P on Mac)</div>
+      <div class="pi-step"><span>②</span> Destination → "Save as PDF"</div>
+      <div class="pi-step"><span>③</span> Layout → Portrait, Margins → Default</div>
+      <div class="pi-step"><span>④</span> Click Save → Upload to /upload</div>
+    </div>
+    <div class="pi-note">This banner is automatically hidden when printing. The document will render as a clean A4 court petition.</div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- Watermark -->
+  <div class="watermark">CERTIFIED COPY</div>
+
+  <!-- ─── COURT HEADER ─── -->
+  <div class="court-emblem">
+    <div class="emblem-line">In the Name of the Constitution of India</div>
+    <div class="court-name">High Court of Judicature at Bombay</div>
+    <div class="court-subname">Criminal Appellate Jurisdiction &nbsp;|&nbsp; Principal Seat, Mumbai</div>
+    <div class="emblem-line" style="margin-top:4px;">Established under the High Courts Act, 1861 &nbsp;|&nbsp; Bench: Aurangabad Circuit</div>
+  </div>
+
+  <!-- ─── DOCUMENT TITLE ─── -->
+  <div class="doc-title">Criminal Bail Application under Section 439 of the Code of Criminal Procedure, 1973</div>
+
+  <!-- ─── CASE REF ─── -->
+  <div class="case-ref-block">
+    <div>
+      <div class="docket-no">Criminal Application No. CRM-4902 / 2026</div>
+      <div style="font-size:10.5pt; color:#444;">FIR No.: 211/2021 &nbsp;|&nbsp; Latur City Police Station</div>
+      <div style="font-size:10.5pt; color:#444;">Sessions Case No.: SC/LATUR/88/2022 (Origin)</div>
+    </div>
+    <div class="filing-date">
+      <strong>Date of Institution:</strong><br/>
+      10 MARCH 2021<br/>
+      <span style="font-size:9.5pt; color:#666;">(Date of First Remand Order)</span><br/><br/>
+      <strong>Present Application Filed:</strong><br/>
+      05 NOVEMBER 2026
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─── PARTIES CAPTION ─── -->
+  <div class="parties-block">
+    <div class="party-row">
+      <div>
+        <span class="party-label">Applicant / Accused (Petitioner)</span>
+        <div class="party-name">Vikram Sharma @ Bhau</div>
+        <div class="party-detail">
+          Age: 34 Years &nbsp;|&nbsp; Occupation: Labourer<br/>
+          R/o: Gut No. 42, Murud Village, Taluka Latur,<br/>
+          District Latur — 413 512, Maharashtra<br/>
+          <em>Presently lodged at: Latur District Prison, Latur</em>
+        </div>
+      </div>
+      <div class="versus">V/s.</div>
+      <div>
+        <span class="party-label">Respondent / Prosecution</span>
+        <div class="party-name">State of Maharashtra</div>
+        <div class="party-detail">
+          Through: Assistant Public Prosecutor,<br/>
+          High Court, Bombay (Aurangabad Bench)<br/>
+          &amp; Investigating Officer,<br/>
+          Latur City Police Station, Latur
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── STATUTORY CHARGES ─── -->
+  <div class="section">
+    <div class="section-heading">I. Statutory Offences &amp; Applicable Charges</div>
+    <p>
+      The applicant / accused stands charged in Sessions Case No. SC/LATUR/88/2022
+      before the learned Sessions Judge, Latur, in connection with FIR No. 211/2021
+      registered at Latur City Police Station, under the following provisions of law:
+    </p>
+
+    <div class="statute-row">
+      <span class="statute-box">Section 302 IPC</span>
+      <span class="statute-box">Section 307 IPC</span>
+      <span class="statute-box">Section 120-B IPC</span>
+      <span class="statute-box">Section 34 IPC</span>
+      <span class="statute-box">Arms Act — Section 25(1-B)(a)</span>
+      <span class="statute-box">Section 439 CrPC</span>
+    </div>
+
+    <table class="custody-table" style="margin-top:10px;">
+      <tr>
+        <th>Penal Provision</th>
+        <th>Offence Description</th>
+        <th>Classification</th>
+      </tr>
+      <tr>
+        <td><strong>Section 302 IPC</strong></td>
+        <td>Murder — Wilful and premeditated causing of the death of one Ramchandra Dagadu Patil</td>
+        <td>Cognizable, Non-Bailable, Non-Compoundable</td>
+      </tr>
+      <tr>
+        <td><strong>Section 307 IPC</strong></td>
+        <td>Attempt to murder — Serious bodily injury inflicted on Shankar Ramchandra Patil (co-victim, injured)</td>
+        <td>Cognizable, Non-Bailable</td>
+      </tr>
+      <tr>
+        <td><strong>Section 120-B IPC</strong></td>
+        <td>Criminal conspiracy to commit the aforesaid offences</td>
+        <td>Cognizable, Non-Bailable</td>
+      </tr>
+      <tr>
+        <td><strong>Section 34 IPC</strong></td>
+        <td>Acts done by several persons in furtherance of common intention</td>
+        <td>Read with Sections 302 &amp; 307</td>
+      </tr>
+      <tr>
+        <td><strong>Arms Act § 25(1-B)(a)</strong></td>
+        <td>Unlawful possession and use of a licensed firearm without valid permit at time of offence</td>
+        <td>Cognizable, Non-Bailable</td>
+      </tr>
+    </table>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─── CUSTODY BLOCK ─── -->
+  <div class="section">
+    <div class="section-heading">II. Custody Posture &amp; Continuous Judicial Incarceration</div>
+
+    <table class="custody-table">
+      <tr>
+        <th>Parameter</th>
+        <th>Details</th>
+      </tr>
+      <tr>
+        <td><strong>Date of Arrest</strong></td>
+        <td>10 March 2021 (arrested pursuant to FIR No. 211/2021 at Latur City P.S.)</td>
+      </tr>
+      <tr>
+        <td><strong>First Remand Order</strong></td>
+        <td>10 March 2021 — Remanded to Judicial Custody by the learned Judicial Magistrate First Class, Latur</td>
+      </tr>
+      <tr>
+        <td><strong>Current Custody Status</strong></td>
+        <td><strong>In Active Judicial Custody</strong> &nbsp;—&nbsp; Remanded to Latur District Prison, Latur without any bail or interim relief granted at any stage</td>
+      </tr>
+      <tr>
+        <td><strong>Continuous Custody Duration</strong></td>
+        <td>
+          <strong>The accused has undergone continuous judicial custody for 5 years, 7 months, and 26 days without bail.</strong><br/>
+          (From: 10 March 2021 &nbsp;→&nbsp; To: 05 November 2026)<br/>
+          Approximate duration: <strong>2,062 days in uninterrupted incarceration</strong>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Bond Status</strong></td>
+        <td>
+          <strong>No Bail Granted. No Surety Bond Executed.</strong><br/>
+          Two prior bail applications rejected by Sessions Court:<br/>
+          &nbsp;(i) Bail Application No. 342/2022 — Rejected 14 July 2022<br/>
+          &nbsp;(ii) Bail Application No. 118/2024 — Rejected 09 February 2024
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Trial Status</strong></td>
+        <td>
+          Charge framed on 22 November 2022. Trial commenced but proceeding at a significantly slow pace.<br/>
+          <strong>Only 7 of 34 prosecution witnesses have been examined to date</strong> over 4 years of trial proceedings.<br/>
+          Next date of hearing: <strong>18 December 2026</strong>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─── GROUNDS ─── -->
+  <div class="section">
+    <div class="section-heading">III. Grounds for Urgent Bail Relief</div>
+
+    <ol>
+      <li>
+        <strong>Prolonged Undertrial Detention — Article 21 of the Constitution of India:</strong>
+        The applicant has suffered continuous judicial incarceration for over five years and seven months without trial
+        conclusion. His right to personal liberty and life guaranteed under <strong>Article 21</strong> of the Constitution
+        of India is being severely curtailed. The Hon'ble Supreme Court has consistently held in
+        <em>Hussainara Khatoon v. State of Bihar</em> (1979) and <em>Arnesh Kumar v. State of Bihar</em> (2014) that
+        prolonged undertrial detention without reasonable progress in trial is unconstitutional.
+      </li>
+
+      <li>
+        <strong>Statutory Right to Speedy Trial (Section 437A and Section 309 CrPC):</strong>
+        The trial commenced in November 2022 but has examined only 7 of 34 witnesses over 4 years.
+        At the present rate of proceedings, the trial is unlikely to conclude for a further 3 to 5 years,
+        making the total period of incarceration disproportionate to any sentence that may ultimately be
+        imposed if the accused is convicted on a lesser charge.
+      </li>
+
+      <li>
+        <strong>Principle of Bail as the Rule, Jail as the Exception:</strong>
+        As articulated by the Hon'ble Supreme Court in <em>Dataram Singh v. State of Uttar Pradesh</em> (2018)
+        and <em>P. Chidambaram v. CBI</em> (2019), where trial is prolonged and the accused has no criminal
+        antecedents, bail ought to be the rule. The applicant has no prior convictions and poses no
+        risk of flight given his deep roots in Latur district.
+      </li>
+
+      <li>
+        <strong>Systemic Judicial Delay — Structural Backlog:</strong>
+        The delay in trial is attributable entirely to systemic adjournments, witness non-appearance,
+        and court vacations, and not to any conduct of the applicant. The applicant has cooperated
+        at every stage of investigation and trial without obstruction.
+      </li>
+
+      <li>
+        <strong>Personal and Family Hardship:</strong>
+        The applicant's elderly mother, Smt. Kalavati Sharma (aged 72 years, suffering from advanced
+        diabetes and kidney disease), is entirely dependent on the applicant for her livelihood, care,
+        and medical expenses. His three minor children (aged 7, 10, and 13 years) have been deprived
+        of parental support for over five years.
+      </li>
+
+      <li>
+        <strong>No Risk of Tampering or Absconding:</strong>
+        The applicant is a permanent resident of Latur district with ancestral agricultural land.
+        He is willing to furnish surety of any amount as directed by this Hon'ble Court,
+        to surrender his passport, and to report regularly to the jurisdictional police station.
+      </li>
+    </ol>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─── PRAYER ─── -->
+  <div class="section">
+    <div class="section-heading">IV. Prayer / Relief Sought</div>
+    <div class="prayer-block">
+      <p>
+        In view of the foregoing facts, circumstances, and grounds, it is most respectfully prayed
+        that this Hon'ble High Court may be pleased to:
+      </p>
+      <ol style="margin-top: 8px;">
+        <li>
+          <strong>Admit this application and issue Notice</strong> to the Respondent — State of Maharashtra;
+        </li>
+        <li>
+          <strong>Grant Regular Bail</strong> to the applicant Vikram Sharma @ Bhau in Sessions Case
+          No. SC/LATUR/88/2022 pending before the learned Sessions Judge, Latur, in connection with
+          FIR No. 211/2021, Latur City Police Station, on such terms and conditions as this
+          Hon'ble Court may deem fit and proper;
+        </li>
+        <li>
+          In the interim, <strong>stay the further execution</strong> of the remand orders pending
+          final hearing of this application; and
+        </li>
+        <li>
+          Pass such <strong>other and further orders</strong> as this Hon'ble Court may deem
+          just and proper in the facts and circumstances of the case, in the interest of justice.
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─── VERIFICATION ─── -->
+  <div class="section">
+    <div class="section-heading">V. Verification</div>
+    <p>
+      I, Vikram Sharma @ Bhau, the applicant above-named, do hereby verify and declare that the
+      contents of this application are true and correct to the best of my knowledge, belief, and
+      information. No portion thereof is false and nothing material has been concealed therefrom.
+    </p>
+    <p style="margin-top:6px;">
+      Verified at Mumbai, this <strong>5th day of November 2026</strong>.
+    </p>
+  </div>
+
+  <!-- ─── SIGNATURE BLOCK ─── -->
+  <div class="signature-block">
+    <div class="sig-box">
+      <div class="sig-name">Adv. Prakash R. Deshmukh</div>
+      Counsel for the Applicant<br/>
+      Enrolment No.: MAH/2008/14872<br/>
+      Mobile: +91-98765-XXXXX<br/>
+      Chamber: 14, High Court Bar, Mumbai
+    </div>
+    <div class="sig-box" style="text-align:right;">
+      <div style="font-style:italic; color:#888; margin-bottom:8px; font-size:10pt;">
+        (Applicant's Signature)
+      </div>
+      <div class="sig-name">Vikram Sharma @ Bhau</div>
+      Applicant / Accused<br/>
+      (Presently in Judicial Custody)
+    </div>
+  </div>
+
+  <!-- ─── REGISTRY FOOTER ─── -->
+  <div class="registry-footer">
+    <div>
+      <strong>Filed On:</strong> 05 November 2026<br/>
+      <strong>Reg. No.:</strong> CRM-4902/2026<br/>
+      <strong>Court:</strong> H.C. Bombay (Aurangabad)
+    </div>
+    <div class="stamp-box">
+      REGISTRY SEAL<br/>
+      High Court of Bombay<br/>
+      (Space for Official Stamp)
+    </div>
+    <div>
+      <strong>Category:</strong> Criminal Bail Application<br/>
+      <strong>Urgency:</strong> Yes — Art. 21<br/>
+      <strong>Pages:</strong> This Document — 1
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
+
