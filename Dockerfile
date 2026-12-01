@@ -2,7 +2,7 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN rm -f package-lock.json && npm install --include=dev --no-audit --no-fund
 COPY . .
 RUN npm run build
 
@@ -15,7 +15,7 @@ ENV HOST=0.0.0.0
 ENV DATA_DIR=/app/data
 
 COPY package*.json ./
-RUN npm ci --omit=dev
+RUN rm -f package-lock.json && npm install --omit=dev --no-audit --no-fund
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/server ./server
 

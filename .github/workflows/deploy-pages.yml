@@ -26,7 +26,7 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: npm ci
+        run: rm -f package-lock.json && npm install --include=dev --no-audit --no-fund
 
       - name: Build static site for GitHub Pages subpath
         env:
